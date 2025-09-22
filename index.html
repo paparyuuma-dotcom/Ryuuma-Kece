@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RYUUMA VAN ASHVYR - Premium Payment</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #111, #2c2c2c, #111);
+      overflow-x: hidden;
+      color: #ffd700;
+      text-align: center;
+    }
+
+    /* Animasi hujan emas */
+    .gold-rain {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .gold-rain span {
+      position: absolute;
+      display: block;
+      width: 5px; height: 15px;
+      background: gold;
+      animation: fall 5s linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10%); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    /* Glow teks */
+    .glow {
+      font-size: 2.2em;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #ffd700;
+      text-shadow: 0 0 10px #ffea00, 0 0 20px #ffaa00, 0 0 40px #ff8800;
+      animation: shimmer 3s infinite linear;
+    }
+    @keyframes shimmer {
+      0% { text-shadow: 0 0 5px #ffd700, 0 0 10px #ffaa00; }
+      50% { text-shadow: 0 0 20px #ffdd00, 0 0 40px #ffaa00; }
+      100% { text-shadow: 0 0 5px #ffd700, 0 0 10px #ffaa00; }
+    }
+
+    /* Kotak */
+    .card {
+      position: relative;
+      background: rgba(20,20,20,0.8);
+      border: 2px solid gold;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+      max-width: 400px;
+      margin: 30px auto;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    /* Ornamen pojok */
+    .corner {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      pointer-events: none;
+    }
+    .corner.top-left { top: -10px; left: -10px; }
+    .corner.top-right { top: -10px; right: -10px; transform: scaleX(-1); }
+    .corner.bottom-left { bottom: -10px; left: -10px; transform: scaleY(-1); }
+    .corner.bottom-right { bottom: -10px; right: -10px; transform: scale(-1); }
+
+    /* Tombol */
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      margin-top: 8px;
+      border-radius: 10px;
+      font-weight: bold;
+      background: linear-gradient(90deg, gold, orange);
+      color: #111;
+      cursor: pointer;
+      box-shadow: 0 0 10px gold;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px gold, 0 0 40px orange;
+    }
+
+    ul.fee {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    ul.fee li {
+      margin: 5px 0;
+      font-size: 1.1em;
+      color: gold;
+      text-shadow: 0 0 5px #ffaa00, 0 0 15px #ff8800;
+    }
+
+    .qris-box {
+      margin-top: 15px;
+      position: relative;
+    }
+    .qris-box img.qris {
+      width: 200px;
+      border-radius: 15px;
+      border: 3px solid gold;
+      box-shadow: 0 0 20px gold;
+      cursor: pointer;
+    }
+    .qris-box img.crown {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Efek hujan emas -->
+  <div class="gold-rain">
+    <span style="left:10%;animation-delay:0s;"></span>
+    <span style="left:30%;animation-delay:1s;"></span>
+    <span style="left:50%;animation-delay:2s;"></span>
+    <span style="left:70%;animation-delay:3s;"></span>
+    <span style="left:90%;animation-delay:4s;"></span>
+  </div>
+
+  <h1 class="glow">✦ RYUUMA VAN ASHVYR ✦</h1>
+
+  <!-- Dana -->
+  <div class="card">
+    <img src="https://files.catbox.moe/8c2o3b.png" class="corner top-left">
+    <img src="https://files.catbox.moe/8c2o3b.png" class="corner top-right">
+    <img src="https://files.catbox.moe/8c2o3b.png" class="corner bottom-left">
+    <img src="https://files.catbox.moe/8c2o3b.png" class="corner bottom-right">
+    <h2 class="glow">💳 Dana</h2>
+    <p id="dana">085706645429</p>
+    <button class="btn" onclick="copyDana()">Salin</button>
+  </div>
+
+  <!-- QRIS -->
+  <div class="card qris-box">
+    <img src="https://files.catbox.moe/v5q7tu.png" class="crown">
+    <h2 class="glow">QRIS</h2>
+    <a href="https://wa.me/p/31389360454044682/6285187505482" target="_blank">
+      <img src="https://files.catbox.moe/nh45yl.jpg" class="qris">
+    </a>
+    <a href="https://wa.me/p/31389360454044682/6285187505482" target="_blank">
+      <img src="https://files.catbox.moe/rsfcjy.jpeg" class="qris" style="margin-top:10px;">
+    </a>
+  </div>
+
+  <!-- Fee -->
+  <div class="card">
+    <h2 class="glow">✦ PRICE LIST FEE ✦</h2>
+    <ul class="fee">
+      <li>✦ 1k – 50k : 1k</li>
+      <li>✦ 51k – 100k : 2k</li>
+      <li>✦ 101k–200k : 3k</li>
+      <li>✦ 201k–400k : 4k</li>
+      <li>✦ 401k–600k : 5k</li>
+      <li>✦ 601k–700k : 6k</li>
+      <li>✦ 701k–900k : 7k</li>
+      <li>✦ 901k–1jt : 10k</li>
+      <li>✦ 1jt–2jt : 20k</li>
+      <li>✦ 2jt–10jt : 1.5%</li>
+    </ul>
+    <p style="font-size:0.9em; margin-top:10px;">
+      ⚠️ Tambahan Fee:<br>
+      +5k MC Pending/Delay<br>
+      +5k All Reff (tanpa perjanjian = NO REFF)<br>
+      ❌ TRX Cancel → Fee tetap terpotong
+    </p>
+  </div>
+
+  <script>
+    function copyDana() {
+      const dana = document.getElementById("dana").innerText;
+      navigator.clipboard.writeText(dana).then(() => {
+        alert("✦ Nope Dana berhasil disalin! ✦");
+      });
+    }
+  </script>
+</body>
+</html>
